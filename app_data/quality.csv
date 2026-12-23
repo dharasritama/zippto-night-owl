@@ -1,0 +1,9 @@
+issue,rows,fix
+Duplicate rows,3702,Ek copy rakhi
+City spelling variants,102359,4 city names par map kiya
+UTC timestamps,102224,+5:30 karke IST
+Test orders,900,Hataye
+Refund rows,10005,Original order se joda
+Cancelled orders,8661,Exclude kiye
+Rows before cleaning,340249,
+Delivered rows after cleaning,316981,
