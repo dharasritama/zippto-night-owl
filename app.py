@@ -45,7 +45,7 @@ def kpis(d):
             "Repeat %": round(100 * (per_customer >= 2).mean(), 2),
             "On-time %": round(100 * d["on_time"].mean(), 2)}
 
-t1, t2, t3, t4, t5 = st.tabs(["Dashboard", "Data quality & margin", "12 answers", "Experiment", "CFO memo & AI"])
+t1, t2, t3, t4, t5, t6 = st.tabs(["Dashboard", "Data quality & margin", "12 answers", "Experiment", "CFO memo & AI", "Bonus"])
 
 with t1:
     for box, (name, value) in zip(st.columns(6), kpis(f).items()):
@@ -80,3 +80,36 @@ with t4:
 with t5:
     st.markdown(open("MEMO.md").read())
     st.markdown(open("AI_JUDGEMENT.md").read())
+
+with t6:
+    st.subheader("Do night users order more in the day?")
+    st.dataframe(pd.read_csv("app_data/day_orders.csv"))
+    st.write("DiD -0.053, 95% CI -0.114 to 0.008, p=0.09: no clear difference. Not a randomised comparison.")
+
+    st.subheader("4-week night order forecast")
+    st.dataframe(pd.read_csv("app_data/forecast.csv"))
+    st.write("Last-4-week average. Backtest MAPE 2.2% (trend line: 3.6%). The range is approximate.")
+
+    st.subheader("Ask the data (since launch)")
+    q = st.text_input("Example: margin night hyderabad").lower()
+    if q:
+        words = q.replace("?", " ").split()  # sawaal ko shabdon mein todo
+        names = {"margin": "Margin/order", "aov": "AOV", "gmv": "GMV (lakh)",
+                 "repeat": "Repeat %", "time": "On-time %", "order": "Orders"}
+        # pehla keyword jo sawaal mein mile
+        metric = next((v for k, v in names.items() if k in q), None)
+        d = orders[orders["ts"] >= "2026-09-28"]
+        cities = [c for c in d["city"].unique() if c.lower() in q]
+        if cities:
+            d = d[d["city"].isin(cities)]
+        if "night" in words or "raat" in words:
+            d = d[d["night"]]
+        elif "day" in words or "din" in words:
+            d = d[~d["night"]]
+        for group in ["control", "free"]:
+            if group in q:
+                d = d[d["experiment_group"].str.startswith(group, na=False)]
+        if metric is None or d.empty:
+            st.info("Try: orders, gmv, aov, margin, repeat or on time, with a city and night/day.")
+        else:
+            st.metric(metric, f"{kpis(d)[metric]:,}")
