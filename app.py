@@ -39,13 +39,13 @@ def kpis(d):
         cost = (share * week_cost.loc[chosen.index.get_level_values("city")].values).sum()
     per_customer = d.groupby("customer_id").size()
     return {"Orders": len(d),
-            "GMV": round(d["gmv"].sum()),
+            "GMV (lakh)": round(d["gmv"].sum() / 1e5, 1),
             "AOV": round(d["gmv"].mean(), 1),
             "Margin/order": round((d["cm"].sum() - cost) / len(d), 2),
             "Repeat %": round(100 * (per_customer >= 2).mean(), 2),
             "On-time %": round(100 * d["on_time"].mean(), 2)}
 
-t1, t2, t3, t4 = st.tabs(["Dashboard", "Data quality & margin", "12 answers", "Experiment"])
+t1, t2, t3, t4, t5 = st.tabs(["Dashboard", "Data quality & margin", "12 answers", "Experiment", "CFO memo & AI"])
 
 with t1:
     for box, (name, value) in zip(st.columns(6), kpis(f).items()):
@@ -76,3 +76,7 @@ with t4:
         st.subheader(title)
         st.dataframe(pd.read_csv(f"app_data/{file}.csv"))
     st.write("Size p=0.34, city p=0.49. Night orders badhe, par margin ghata aur lift week 8 tak 0% ho gaya.")
+
+with t5:
+    st.markdown(open("MEMO.md").read())
+    st.markdown(open("AI_JUDGEMENT.md").read())
