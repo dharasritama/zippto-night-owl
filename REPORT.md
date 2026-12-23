@@ -47,3 +47,8 @@ Novelty effect: weekly lift fell from 36.6% to 0%.
 - Only 8 weeks after launch, and both groups share stores and riders.
 - Several metrics were tested at once.
 - In the dashboard, night store cost is split by city, week and order share, so store-level margin is approximate.
+
+## Bonus (see the "Bonus" tab on the live dashboard)
+- **Day orders of night users:** difference-in-differences -0.053 orders per user (95% CI -0.114 to 0.008, p=0.09). No clear effect. Users chose to order at night, so this is not causal.
+- **4-week forecast:** about 3,570 night orders a week (approximate range 3,477 to 3,663), using the last-4-week average. Backtest MAPE 2.2% against 3.6% for a trend line.
+- **Ask the data:** a keyword-based question box over the cleaned data. It does not use an LLM.
