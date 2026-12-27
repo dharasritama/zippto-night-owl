@@ -52,3 +52,19 @@ Novelty effect: weekly lift fell from 36.6% to 0%.
 - **Day orders of night users:** difference-in-differences -0.053 orders per user (95% CI -0.114 to 0.008, p=0.09). No clear effect. Users chose to order at night, so this is not causal.
 - **4-week forecast:** about 3,570 night orders a week (approximate range 3,477 to 3,663), using the last-4-week average. Backtest MAPE 2.2% against 3.6% for a trend line.
 - **Ask the data:** a keyword-based question box over the cleaned data. It does not use an LLM.
+
+## M3 The 12 questions (queries: see ANSWERS.md)
+| Q | Answer |
+|---|---|
+| 1. Delivered orders | 316,981 |
+| 2. Net GMV since launch (Rs) | Bengaluru 32,123,771.74; Mumbai 29,164,027.49; Gurugram 17,017,372.66; Hyderabad 16,815,852.52 |
+| 3. Night share | 16.89% |
+| 4. AOV night / day | 475.08 / 575.30 |
+| 5. On-time night / day | 80.31% / 66.58% |
+| 6. Margin per order night / day | -21.52 / 97.17 |
+| 7. Worst night city | Hyderabad (-52.14) |
+| 8. Night repeat rate | 85.72% |
+| 9. Refund rate night / day | 2.72% / 1.81% |
+| 10. Duplicates removed | 3,702 |
+| 11. Raw UTC rows | 102,224 |
+| 12. Night orders per user, free / control | 0.7467 / 0.6501 (lift 14.85%) |
