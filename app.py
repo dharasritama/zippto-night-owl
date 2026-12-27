@@ -26,7 +26,7 @@ for col in ["city", "band", "week", "experiment_group"]:
     if picked:  # kuch chuna ho tabhi filter lagao
         f = f[f[col].isin(picked)]
 if f.empty:
-    st.warning("Is filter mein koi order nahi")
+    st.warning("No orders for this filter")
     st.stop()
 
 def kpis(d):
@@ -57,7 +57,7 @@ with t1:
     st.subheader("Drill-down")
     level = st.selectbox("Group by", ["city", "store_id", "band", "experiment_group"])
     st.dataframe(pd.DataFrame({k: kpis(d) for k, d in f.groupby(level)}).T)
-    value = st.selectbox("Orders dekho", sorted(f[level].dropna().unique()))
+    value = st.selectbox("Show orders for", sorted(f[level].dropna().unique()))
     st.dataframe(f[f[level] == value].head(500))
 
 with t2:
@@ -65,7 +65,7 @@ with t2:
     st.dataframe(pd.read_csv("app_data/quality.csv"))
     st.subheader("Margin per order (since launch)")
     st.dataframe(pd.read_csv("app_data/margin.csv"))
-    st.write("Night orders margin-positive nahi hain. Refunds ghatane par night margin -34.44.")
+    st.write("Night orders are not margin-positive. With refunds deducted, night margin is -34.44.")
 
 with t3:
     st.markdown(open("app_data/ANSWERS.md").read())
@@ -75,7 +75,7 @@ with t4:
                         ("Effects", "effects"), ("Novelty by week", "weekly")]:
         st.subheader(title)
         st.dataframe(pd.read_csv(f"app_data/{file}.csv"))
-    st.write("Size p=0.34, city p=0.49. Night orders badhe, par margin ghata aur lift week 8 tak 0% ho gaya.")
+    st.write("Size p=0.34, city p=0.49. Night orders rose, but margin fell and the lift reached 0% by week 8.")
 
 with t5:
     st.markdown(open("MEMO.md").read())
